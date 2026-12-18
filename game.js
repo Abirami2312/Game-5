@@ -389,6 +389,7 @@ function rotatePeriscopeNode(nodeIdx, delta) {
   levelState.selectedNodeIdx = nodeIdx;
   node.dirIdx = (node.dirIdx + delta + DIRS.length) % DIRS.length;
   levelState.resonance -= 1;
+  levelState.rotations += 1;
   sfx.playRotate(node.dirIdx);
   recomputePeriscopeNetwork();
 }
@@ -412,6 +413,7 @@ function tryMovePlayer(dc, dr) {
 
   player.c = nc;
   player.r = nr;
+  levelState.moves += 1;
   sfx.playStep();
 
   if (targetCell.type === 2 && targetCell.unstableTimer < 0) {
@@ -440,6 +442,7 @@ function update(dt) {
   if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
 
   if (gameState !== STATE.PLAYING || !levelState) return;
+  levelState.elapsedTime += dt;
 
   const { cfg, grid, player, sentries } = levelState;
 
