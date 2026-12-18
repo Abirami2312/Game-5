@@ -12,6 +12,7 @@ class MarimbaAudio {
   constructor() {
     this.ctx = null;
     this.initialized = false;
+    this.muted = false;
   }
 
   init() {
@@ -23,7 +24,7 @@ class MarimbaAudio {
   }
 
   playMarimbaNote(freq, duration = 0.35, vol = 0.16) {
-    if (!this.ctx) return;
+    if (!this.ctx || this.muted) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const overtone = this.ctx.createOscillator();
@@ -68,7 +69,7 @@ class MarimbaAudio {
   }
 
   playDampenerPulse() {
-    if (!this.ctx) return;
+    if (!this.ctx || this.muted) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
