@@ -470,7 +470,7 @@ function update(dt) {
           shakeTimer = 0.35;
           sfx.playCrumble();
           if (player.c === c && player.r === r) {
-            triggerLose('FLOOR COLLAPSE: Unstable resonant plank crumbled 2.0s after step!');
+            triggerLose(`FLOOR COLLAPSE: Unstable resonant plank crumbled ${CRUMBLE_DELAY_SECONDS.toFixed(1)}s after step!`);
             return;
           }
         }
