@@ -896,7 +896,8 @@ function render() {
       'ENCORE COMPLETE // AMPHITHEATER MASTERED',
       [
         'Both percussion amphitheater stages cleared!',
-        'Your mallet-pitch periscope timing outmaneuvered every sentry and dampener.'
+        'Your mallet-pitch periscope timing outmaneuvered every sentry and dampener.',
+        `Final stage: ${formatElapsedTime(levelState.elapsedTime)}, ${levelState.moves} moves, ${levelState.rotations} rotations`
       ],
       '[ CLICK OR PRESS R / SPACE TO PLAY AGAIN ]',
       '#68f0b2'
