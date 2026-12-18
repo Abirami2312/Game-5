@@ -2,6 +2,9 @@
 
 A single-screen 2D HTML5 Canvas / JavaScript rotate-driven resource management stealth game.
 
+## Objective
+Align the periscope network to illuminate a safe route to the exit while avoiding patrolling sentries.
+
 ## How to Run
 1. Extract the ZIP archive.
 2. Open `index.html` in any modern web browser (Chrome, Firefox, Edge, Safari). No build tools or server required.
