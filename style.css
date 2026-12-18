@@ -45,3 +45,9 @@ canvas:focus {
     height: auto;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  canvas {
+    scroll-behavior: auto;
+  }
+}
