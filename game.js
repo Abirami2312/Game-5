@@ -871,7 +871,8 @@ function render() {
       [
         'You navigated the two-node periscope corridor safely to the Resonance Arch!',
         'Stage 02 introduces a 3-node periscope network, unstable floor planks',
-        '(which crumble 2.0 seconds after step), and off-beat acoustic dampeners.'
+        '(which crumble 2.0 seconds after step), and off-beat acoustic dampeners.',
+        `Stage result: ${levelState.moves} moves, ${levelState.rotations} rotations`
       ],
       '[ CLICK OR PRESS SPACE FOR STAGE 02 FINALE ]',
       '#68f0b2'
