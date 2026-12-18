@@ -746,7 +746,7 @@ function drawHUD() {
   ctx.fillStyle = '#cbb092';
   ctx.font = '12px Courier New';
   ctx.fillText(
-    'Click Node / [1-3] Select | [Q/E] or Click Stalk: Rotate | [WASD/Arrows]: Move | [R]: Restart',
+    'Click Node / [1-3] Select | [Q/E] or Click Stalk: Rotate | [WASD/Arrows]: Move | [R]: Restart | [M]: Mute',
     24,
     47
   );
@@ -911,6 +911,10 @@ function loop(now) {
 // --- INPUT HANDLING ---
 window.addEventListener('keydown', (e) => {
   sfx.init();
+
+  if (e.code === 'KeyM') {
+    sfx.toggleMute();
+  }
 
   if (e.code === 'KeyR') {
     initLevel(currentLevel);
