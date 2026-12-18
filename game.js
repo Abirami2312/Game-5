@@ -219,7 +219,7 @@ function initLevel(lvlNum) {
         type: 0,
         lit: false,
         dampened: false,
-        unstableTimer: -1, // -1 = intact, >= 0 counting up to 2.0s, >= 2.0 = crumbled
+        unstableTimer: -1,
         crumbled: false
       });
     }
@@ -449,7 +449,7 @@ function update(dt) {
     levelState.beatTimer = (levelState.beatTimer + dt) % cfg.dampenerPeriod;
     levelState.offBeatProgress = levelState.beatTimer / cfg.dampenerPeriod;
     const wasActive = levelState.offBeatActive;
-    levelState.offBeatActive = levelState.offBeatProgress >= 0.64;
+    levelState.offBeatActive = levelState.offBeatProgress >= DAMPENER_ACTIVE_THRESHOLD;
 
     if (levelState.offBeatActive && !wasActive) {
       sfx.playDampenerPulse();
@@ -465,7 +465,7 @@ function update(dt) {
       const cell = grid[r][c];
       if (cell.type === 2 && cell.unstableTimer >= 0 && !cell.crumbled) {
         cell.unstableTimer += dt;
-        if (cell.unstableTimer >= 2.0) {
+        if (cell.unstableTimer >= CRUMBLE_DELAY_SECONDS) {
           cell.crumbled = true;
           shakeTimer = 0.35;
           sfx.playCrumble();
@@ -570,7 +570,7 @@ function drawGrid() {
         ctx.setLineDash([]);
 
         if (cell.unstableTimer >= 0) {
-          const remain = Math.max(0, 2.0 - cell.unstableTimer);
+          const remain = Math.max(0, CRUMBLE_DELAY_SECONDS - cell.unstableTimer);
           ctx.fillStyle = '#ff5938';
           ctx.font = 'bold 13px Courier New';
           ctx.fillText(`${remain.toFixed(1)}s`, x + 20, y + 42);
