@@ -6,6 +6,7 @@ const ctx = canvas.getContext('2d');
 
 const W = canvas.width;
 const H = canvas.height;
+const GAME_VERSION = '1.0';
 
 // --- PROCEDURAL MARIMBA & ACOUSTIC WEB AUDIO ---
 class MarimbaAudio {
@@ -803,6 +804,8 @@ function drawHUD() {
     215,
     H - 17
   );
+  ctx.fillStyle = '#7f6a55';
+  ctx.fillText(`v${GAME_VERSION}`, W - 55, H - 17);
 }
 
 function drawModal(title, lines, prompt, accent = '#ffd56b') {
