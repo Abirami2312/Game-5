@@ -13,6 +13,7 @@ Align the periscope network to illuminate a safe route to the exit while avoidin
 - **Click any Periscope Node** (or press **1-3** to select and **Q / E** to rotate) to aim mallet-pitch light corridors. Each rotation spends **1 Mallet Resonance**.
 - **WASD / Arrow Keys** (or click adjacent illuminated tiles) to move through safe lit corridors to the **EXIT** arch.
 - **R**: Instant restart of the current stage.
+- **M**: Toggle procedural marimba and dampener sound effects.
 - **Space / Click**: Advance menus and stage transitions.
 
 ## Stages & Mechanics
