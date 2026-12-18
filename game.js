@@ -908,6 +908,12 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    lastTime = performance.now();
+  }
+});
+
 // --- INPUT HANDLING ---
 window.addEventListener('keydown', (e) => {
   sfx.init();
