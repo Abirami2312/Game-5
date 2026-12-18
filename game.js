@@ -265,7 +265,10 @@ function initLevel(lvlNum) {
     beamSegments: [],
     beatTimer: 0,
     offBeatActive: false,
-    offBeatProgress: 0
+    offBeatProgress: 0,
+    elapsedTime: 0,
+    rotations: 0,
+    moves: 0
   };
 
   recomputePeriscopeNetwork();
