@@ -211,6 +211,12 @@ function gridToScreen(c, r) {
   };
 }
 
+function formatElapsedTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+  return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+}
+
 function initLevel(lvlNum) {
   currentLevel = lvlNum;
   const cfg = LEVELS[lvlNum];
@@ -784,12 +790,10 @@ function drawHUD() {
     ctx.strokeStyle = '#8a5a32';
     ctx.strokeRect(1020, 33, 220, 15);
 
-    const minutes = Math.floor(levelState.elapsedTime / 60);
-    const seconds = Math.floor(levelState.elapsedTime % 60);
     ctx.fillStyle = '#cbb092';
     ctx.font = '12px Courier New';
     ctx.fillText(
-      `TIME ${minutes}:${seconds.toString().padStart(2, '0')}  MOVES ${levelState.moves}  ROTATIONS ${levelState.rotations}`,
+      `TIME ${formatElapsedTime(levelState.elapsedTime)}  MOVES ${levelState.moves}  ROTATIONS ${levelState.rotations}`,
       520,
       47
     );
