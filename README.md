@@ -15,6 +15,9 @@ The game uses the HTML5 Canvas and Web Audio APIs and runs in current desktop an
 ## Offline Use
 The game is fully self-contained and does not require network access after the project files are downloaded.
 
+## Recommended Setup
+Use a keyboard and mouse or trackpad for the most precise movement and periscope control.
+
 ## Controls
 - **Click any Periscope Node** (or press **1-3** to select and **Q / E** to rotate) to aim mallet-pitch light corridors. Each rotation spends **1 Mallet Resonance**.
 - **WASD / Arrow Keys** (or click adjacent illuminated tiles) to move through safe lit corridors to the **EXIT** arch.
