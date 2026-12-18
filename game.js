@@ -934,6 +934,8 @@ window.addEventListener('keydown', (e) => {
 
   if (e.code === 'Space' || e.code === 'Enter') {
     if (gameState === STATE.MENU) {
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
       initLevel(1);
       gameState = STATE.PLAYING;
       return;
