@@ -777,6 +777,16 @@ function drawHUD() {
     }
     ctx.strokeStyle = '#8a5a32';
     ctx.strokeRect(1020, 33, 220, 15);
+
+    const minutes = Math.floor(levelState.elapsedTime / 60);
+    const seconds = Math.floor(levelState.elapsedTime % 60);
+    ctx.fillStyle = '#cbb092';
+    ctx.font = '12px Courier New';
+    ctx.fillText(
+      `TIME ${minutes}:${seconds.toString().padStart(2, '0')}  MOVES ${levelState.moves}  ROTATIONS ${levelState.rotations}`,
+      520,
+      47
+    );
   }
 
   ctx.fillStyle = 'rgba(18, 11, 6, 0.88)';
