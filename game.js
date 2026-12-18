@@ -918,6 +918,10 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('keydown', (e) => {
   sfx.init();
 
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+    e.preventDefault();
+  }
+
   if (e.code === 'KeyM') {
     sfx.toggleMute();
   }
