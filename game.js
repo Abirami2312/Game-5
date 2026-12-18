@@ -23,6 +23,10 @@ class MarimbaAudio {
     this.initialized = true;
   }
 
+  toggleMute() {
+    this.muted = !this.muted;
+  }
+
   playMarimbaNote(freq, duration = 0.35, vol = 0.16) {
     if (!this.ctx || this.muted) return;
     const now = this.ctx.currentTime;
